@@ -9,7 +9,7 @@ A split-screen mode compares the original with the filtered image.
 
 ## How I developed it
 I started with a camera-to-VGA design and removed its colour adjustment switches. I then
-added filters with AI assistance (Claude), keeping the stored frame untouched and filtering
+added filters, keeping the stored frame untouched and filtering
 it on the way to the screen, so switching is instant.
 
 The work progressed in stages:
@@ -22,10 +22,6 @@ Each filter sits in its own module and takes two clock cycles, so changing filte
 shifts the picture. The filter output was checked in simulation against a Python reference
 model, pixel by pixel, excluding the on-screen label. I then ran synthesis and
 implementation in Vivado.
-
-![Simulated output of each filter](docs/filters_preview.png)
-
-*Images are from RTL simulation on a generated test picture with added noise, not photos of a monitor.*
 
 ## Status
 | Stage | State |
