@@ -1,0 +1,115 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Thu Dec 24 03:26:08 2026
+| Host         : SAMMM running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file top1_control_sets_placed.rpt
+| Design       : top1
+| Device       : xa7a100t
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |    37 |
+|    Minimum number of control sets                        |    37 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |   131 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |    37 |
+| >= 0 to < 4        |     2 |
+| >= 4 to < 6        |    12 |
+| >= 6 to < 8        |     1 |
+| >= 8 to < 10       |     3 |
+| >= 10 to < 12      |     1 |
+| >= 12 to < 14      |     2 |
+| >= 14 to < 16      |     0 |
+| >= 16              |    16 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |             531 |          253 |
+| No           | No                    | Yes                    |              46 |           20 |
+| No           | Yes                   | No                     |             183 |           86 |
+| Yes          | No                    | No                     |             137 |           57 |
+| Yes          | No                    | Yes                    |              39 |           20 |
+| Yes          | Yes                   | No                     |              77 |           23 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++----------------------+--------------------------------------------------------------------+--------------------------------------------------------------+------------------+----------------+--------------+
+|     Clock Signal     |                            Enable Signal                           |                       Set/Reset Signal                       | Slice Load Count | Bel Load Count | Bels / Slice |
++----------------------+--------------------------------------------------------------------+--------------------------------------------------------------+------------------+----------------+--------------+
+|  clock_gen/o_clk25   |                                                                    | top_btn_db/r_sample_reg_0                                    |                1 |              2 |         2.00 |
+|  i_top_clk_IBUF_BUFG |                                                                    | top_btn_db/r_sample_reg_0                                    |                1 |              2 |         2.00 |
+|  w_pclk              | OV7670_cam/cam_pixels/r_first_0[0]                                 |                                                              |                4 |              4 |         1.00 |
+|  clock_gen/o_clk25   |                                                                    | display_interface/filters/u_emboss/r_v_reg_n_0_[8]           |                1 |              4 |         4.00 |
+|  clock_gen/o_clk25   |                                                                    | display_interface/filters/u_laplacian/o_pix[3]_i_1__3_n_0    |                1 |              4 |         4.00 |
+|  clock_gen/o_clk25   |                                                                    | display_interface/filters/u_sepia/s_g_reg_n_0_[12]           |                2 |              4 |         2.00 |
+|  clock_gen/o_clk25   |                                                                    | display_interface/filters/u_sepia/s_b_reg_n_0_[12]           |                1 |              4 |         4.00 |
+|  clock_gen/o_clk25   |                                                                    | display_interface/filters/u_sepia/o_rgb0                     |                1 |              4 |         4.00 |
+|  clock_gen/o_clk25   |                                                                    | display_interface/filters/u_sharpen_b/r_v_reg_n_0_[8]        |                1 |              4 |         4.00 |
+|  clock_gen/o_clk25   |                                                                    | display_interface/filters/u_sharpen_g/r_v_reg_n_0_[8]        |                1 |              4 |         4.00 |
+|  clock_gen/o_clk25   |                                                                    | display_interface/filters/u_sharpen_r/r_v_reg_n_0_[8]        |                1 |              4 |         4.00 |
+|  clock_gen/o_clk25   |                                                                    | display_interface/filters/u_sobel/o_pix[3]_i_1__2_n_0        |                1 |              4 |         4.00 |
+|  i_top_clk_IBUF_BUFG | OV7670_cam/configure_cam/SCCB_HERE/FSM_sequential_state[3]_i_1_n_0 |                                                              |                2 |              4 |         2.00 |
+|  clock_gen/o_clk25   | display_interface/vga_timing_signals/E[0]                          | display_interface/vga_timing_signals/r2_rstn_clk25m_reg      |                5 |              5 |         1.00 |
+|  i_top_clk_IBUF_BUFG | OV7670_cam/configure_cam/OV7670_config/timer_0[0]                  | OV7670_cam/configure_cam/OV7670_config/timer[19]_i_1_n_0     |                3 |              7 |         2.33 |
+|  i_top_clk_IBUF_BUFG | OV7670_cam/configure_cam/OV7670_config/o_rom_addr[0]_i_1_n_0       | OV7670_cam/configure_cam/OV7670_config/r2_rstn_top_clk_reg   |                2 |              8 |         4.00 |
+|  i_top_clk_IBUF_BUFG | OV7670_cam/configure_cam/SCCB_HERE/r_tx[8]_i_1_n_0                 |                                                              |                3 |              9 |         3.00 |
+|  i_top_clk_IBUF_BUFG | OV7670_cam/configure_cam/SCCB_HERE/r_data_bit_index[8]_i_1_n_0     |                                                              |                3 |              9 |         3.00 |
+|  clock_gen/o_clk25   | display_interface/vga_timing_signals/vc[0]                         | display_interface/vga_timing_signals/r2_rstn_clk25m_reg      |                7 |             10 |         1.43 |
+|  i_top_clk_IBUF_BUFG | OV7670_cam/configure_cam/OV7670_config/timer_0[0]                  | OV7670_cam/configure_cam/OV7670_config/timer[15]_i_1_n_0     |                4 |             12 |         3.00 |
+|  clock_gen/o_clk25   |                                                                    | display_interface/vga_timing_signals/vc_reg[9]_0             |                9 |             12 |         1.33 |
+|  i_top_clk_IBUF_BUFG | OV7670_cam/configure_cam/SCCB_HERE/r_ready                         | OV7670_cam/configure_cam/SCCB_HERE/r_latched_addr[7]_i_1_n_0 |                5 |             16 |         3.20 |
+|  i_top_clk_IBUF_BUFG | OV7670_cam/configure_cam/OV7670_config/o_i2c_addr[7]_i_1_n_0       | OV7670_cam/configure_cam/OV7670_config/r2_rstn_top_clk_reg   |                6 |             16 |         2.67 |
+|  i_top_clk_IBUF_BUFG |                                                                    | OV7670_cam/cam_btn_start_db/p_0_in_0                         |                5 |             18 |         3.60 |
+|  i_top_clk_IBUF_BUFG |                                                                    | top_btn_db/p_0_in                                            |                5 |             18 |         3.60 |
+|  w_pclk              | OV7670_cam/cam_pixels/o_wr_i_1_n_0                                 | OV7670_cam/cam_pixels/r_cnt0                                 |                5 |             19 |         3.80 |
+|  i_top_clk_IBUF_BUFG |                                                                    |                                                              |               13 |             20 |         1.54 |
+|  clock_gen/o_clk25   |                                                                    | display_interface/vga_timing_signals/r2_rstn_clk25m_reg      |               10 |             20 |         2.00 |
+|  i_top_clk_IBUF_BUFG |                                                                    | OV7670_cam/configure_cam/OV7670_config/r2_rstn_top_clk_reg   |                8 |             22 |         2.75 |
+|  i_top_clk_IBUF_BUFG | p_0_in                                                             | OV7670_cam/configure_cam/OV7670_config/r2_rstn_top_clk_reg   |                6 |             23 |         3.83 |
+|  w_pclk              |                                                                    |                                                              |               19 |             43 |         2.26 |
+|  clock_gen/o_clk25   |                                                                    | display_interface/vga_timing_signals/hc_reg[7]_1             |               57 |             99 |         1.74 |
+|  w_pclk              | OV7670_cam/cam_pixels/o_pix_addr[18]_i_1_n_0                       |                                                              |               45 |            111 |         2.47 |
+|  clock_gen/o_clk25   | display_interface/filters/window/line2/r_x2_reg[8]                 |                                                              |               32 |            128 |         4.00 |
+|  clock_gen/o_clk25   | display_interface/filters/window/line2/r_x2_reg[9]                 |                                                              |               32 |            128 |         4.00 |
+|  clock_gen/o_clk25   | display_interface/filters/window/line2/r_x2_reg[8]_0               |                                                              |               32 |            128 |         4.00 |
+|  clock_gen/o_clk25   |                                                                    |                                                              |              221 |            468 |         2.12 |
++----------------------+--------------------------------------------------------------------+--------------------------------------------------------------+------------------+----------------+--------------+
+
+
